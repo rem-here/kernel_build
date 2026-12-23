@@ -25,7 +25,7 @@ def build_all(b):
              CONFIG_INPUT_MISC_FPC1020_SAVE_TO_CLASS_DEVICE='y')
     common = d/'peripherals/Module.symvers'
     b.module(d/'graphics', KGSL_PATH=d/'graphics', KERNEL_SRC=k, CONFIG_QCOM_KGSL='m')
-    b.module(d/'display', DISPLAY_ROOT=d/'display', KERNEL_SRC=k, CONFIG_DRM_MSM='m')
+    b.module(d/'display', flags=WARN, DISPLAY_ROOT=d/'display', KERNEL_SRC=k, CONFIG_DRM_MSM='m')
     b.module(d/'securemsm', flags='-DSMCINVOKE_TRACE_INCLUDE_PATH='+str(d/'securemsm/smcinvoke/compat'),
              SSG_MODULE_ROOT=d/'securemsm', KERNEL_SRC=k)
     b.module(d/'dsp', flags='-DDSP_TRACE_INCLUDE_PATH='+str(d/'dsp/dsp'), DSP_ROOT=d/'dsp', KERNEL_SRC=k)
